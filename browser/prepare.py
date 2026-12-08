@@ -8,7 +8,7 @@ import shutil
 from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
-REVISION = '121f3ecb91f7a9ced30a8b397583af5377605795'
+REVISION = '26496c8f4547bf168d0b37d8ce23503168092f99'
 MANIFEST_SHA256 = 'f6e0287087765bf87c61ebf465a55cbd7269d49fe754db1a93d22e68019cbd82'
 MODEL_ROOT = f'https://huggingface.co/DeTars/DeTars-PII/resolve/{REVISION}/'
 MODEL_FILES = ('encoder.onnx', 'encoder.onnx.data', 'heads.npz', 'spm.identity.model',

@@ -159,7 +159,7 @@ def test_pinned_bundle_presidio_and_installed_mcp_stdio():
         # Exercise the initialize handshake used by legacy hosts over real stdio.
         async with Client(parameters, mode="legacy", read_timeout_seconds=180) as client:
             assert client.server_info.name == "detars-pii"
-            assert client.server_info.version == "3.1.0"
+            assert client.server_info.version == "3.1.1"
             assert {tool.name for tool in (await client.list_tools()).tools} == {"detect_pii", "redact_pii"}
             for text, detections, masked in expected:
                 detected = await client.call_tool("detect_pii", {"text": text})

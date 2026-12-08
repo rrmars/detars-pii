@@ -1,4 +1,5 @@
 import { loadDetector } from './detector.mjs';
+import { modelBase } from './model-source.mjs';
 
 const at = id => document.getElementById(id);
 const load = at('load'), status = at('status'), text = at('text'), redact = at('redact'), output = at('output');
@@ -20,6 +21,12 @@ load.onclick = async () => {
   downloadCount.hidden = false;
   status.textContent = 'Starting local runtime…';
   try {
+    // The Hub counts the standard config request. Local bundles need no request.
+    if (modelBase.startsWith('https://')) {
+      void fetch(`${modelBase}config.json`, {
+        cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer',
+      }).catch(() => {});
+    }
     detector = await loadDetector({
       onProgress: message => { status.textContent = message; },
       onDownload: (asset, bytes) => {
