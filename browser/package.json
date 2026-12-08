@@ -1,0 +1,9 @@
+{
+  "name": "detars-pii-browser",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "smoke": "node test/smoke.mjs" },
+  "dependencies": { "onnxruntime-web": "1.31.1", "pyodide": "314.0.1" },
+  "devDependencies": { "playwright": "1.65.2" }
+}

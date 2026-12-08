@@ -1,0 +1,13 @@
+DeTars PII
+Copyright 2026 DeTars contributors
+
+The code in this repository is licensed under Apache-2.0 except for
+third-party runtime assets identified in browser/THIRD_PARTY.md and the
+license notices distributed with those assets.
+
+The separately downloaded ONNX bundle is derived from Fastino AI's
+fastino/gliner2-privacy-filter-PII-multi (Apache-2.0). Its tokenizer is
+based on microsoft/mdeberta-v3-base (MIT). Training data includes
+Ai4Privacy / Ai Suisse SA OpenPII 1.5M (CC BY 4.0) and original synthetic
+data. No model weights or training dataset are shipped in this repository.
+See the DeTars PII model card for model licenses and full attribution.

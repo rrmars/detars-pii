@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detars-pii"
+version = "3.1.0"
+description = "Local CPU inference for the dual-route DeTars PII model"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "huggingface-hub>=0.31,<3",
+    "onnxruntime>=1.23.2,<2",
+    "numpy>=1.26,<3",
+    "regex>=2026.9.29,<2027",
+    "sentencepiece>=0.2.1,<0.3",
+]
+
+[project.urls]
+Model = "https://huggingface.co/DeTars/DeTars-PII"
+Repository = "https://github.com/rrmars/detars-pii"
+Demo = "https://huggingface.co/spaces/DeTars/DeTars-PII-Compare"
+
+[project.optional-dependencies]
+presidio = ["presidio-analyzer>=2.2.366,<3"]
+mcp = ["mcp>=2.3,<3", "anyio>=4.5,<5"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+detars-pii-mcp = "detars_pii.mcp:main"
+
+[tool.setuptools.packages.find]
+include = ["detars_pii", "detars_pii_integrations"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://huggingface.co https://*.cdn.hf.co https://*.xethub.hf.co https://cdn-lfs.huggingface.co https://cdn-lfs.hf.co https://cdn-lfs-us-1.hf.co; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'self'">
+  <title>DeTars PII 3.1 — nothing leaves your browser</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">DeTars PII 3.1 · runs in this tab</p>
+      <h1>Redact before you paste. <br>Nothing leaves this tab.</h1>
+      <p class="intro">DeTars PII 3.1 runs inside your browser. Your text is never sent to a server. One-time download: 857 MiB.</p>
+    </header>
+    <figure class="example" aria-labelledby="saved-label">
+      <p class="eyebrow" id="saved-label">Saved result · no download yet</p>
+      <!-- Chinese contact, DeTars row only. The bars match its saved code-point spans. -->
+      <blockquote class="sentence" lang="zh-CN">虚构测试：联系人<span class="bar" role="img" aria-label="Redacted name" lang="en">林未央</span>，电子邮箱为 <span class="bar" role="img" aria-label="Redacted email" lang="en">lin@example.test</span>，请将资料寄往示例<span class="bar" role="img" aria-label="Redacted address" lang="en">市样本路42号</span>。</blockquote>
+      <figcaption>
+        <p>DeTars caught the name, the email and the address.</p>
+        <a href="https://huggingface.co/spaces/DeTars/DeTars-PII-Compare">See what the other two models left in plain <span class="keep">text →</span></a>
+      </figcaption>
+    </figure>
+    <section class="tool" aria-label="Local redaction tool">
+      <button type="button" id="load">Load the model (857 MiB)</button>
+      <div class="load-feedback" id="load-feedback">
+        <p id="download-count" hidden></p>
+        <p id="status" role="status">Model not loaded.</p>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="text">Text to check</label>
+          <textarea id="text" rows="8" autocomplete="off" spellcheck="false" disabled></textarea>
+          <button type="button" id="redact" disabled>Redact locally</button>
+        </div>
+        <div>
+          <h2>Redacted text</h2>
+          <pre id="output" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+    <aside class="desktop-cta" aria-label="DeTars Auto-Privacy">
+      <p>Want this on every prompt, automatically? DeTars Auto-Privacy runs the same model on your desktop.</p>
+      <a href="https://detars.xyz/download?utm_source=huggingface&amp;utm_campaign=leak-test&amp;utm_medium=local-cta">Get DeTars →</a>
+    </aside>
+    <footer>Review the output before sharing it. Automated detection can miss sensitive information.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "detars-pii-browser",
+  "version": "3.1.0",
+  "description": "DeTars PII 3.1 dual-route local browser runtime",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./detector.mjs"
+  },
+  "files": [
+    "*.mjs",
+    "*.html",
+    "*.css",
+    "detars_pii",
+    "vendor",
+    "THIRD_PARTY.md",
+    "LICENSE",
+    "browser_backend.py"
+  ]
+}

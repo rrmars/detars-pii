@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+/python/build/
+/python/dist/
+/browser/site/model/
